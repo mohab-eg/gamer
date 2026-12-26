@@ -6,6 +6,7 @@
 <title>PRINCE_HOVER — Gamer Tag</title>
 <meta name="description" content="Gaming links for PRINCE_HOVER: Twitch, Steam, Epic, Discord, Ubisoft, EA and PSN.">
 <meta name="theme-color" content="#08090b">
+<meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PRINCE_HOVER">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,90 +15,113 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
+@property --glow{syntax:"<number>";inherits:false;initial-value:0}
 :root{
-  --ink:#f4efe6; --muted:#8f8880; --line:rgba(244,239,230,.11);
-  --gold:#d9b45e; --maroon:#7d1a29; --live:#ff3b4e;
+  --ink:oklch(0.95 0.012 85);
+  --muted:oklch(0.64 0.012 70);
+  --line:oklch(0.95 0.012 85 / .12);
+  --gold:oklch(0.79 0.10 82);
+  --maroon:oklch(0.35 0.12 20);
+  --live:oklch(0.66 0.21 22);
+  --pad:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
   min-height:100dvh;background:#08090b;color:var(--ink);
   font-family:'Chakra Petch',system-ui,-apple-system,sans-serif;
-  -webkit-font-smoothing:antialiased;
-  display:flex;justify-content:center;position:relative;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;display:flex;justify-content:center;
+  position:relative;overflow-x:hidden;
 }
 body::before{
   content:"";position:fixed;inset:0;z-index:-2;
   background:
-   radial-gradient(90% 38% at 92% -8%,rgba(217,180,94,.22),rgba(217,180,94,0) 62%),
-   radial-gradient(90% 42% at 4% 106%,rgba(125,26,41,.38),rgba(125,26,41,0) 64%),
+   radial-gradient(90% 38% at 92% -8%,oklch(0.79 0.10 82 / calc(.16 + var(--glow) * .07)),transparent 62%),
+   radial-gradient(90% 42% at 4% 106%,oklch(0.35 0.12 20 / calc(.34 + var(--glow) * .08)),transparent 64%),
    linear-gradient(180deg,#0a0b0d 0%,#08090b 56%,#0a0a0c 100%);
+  animation:glow 20s ease-in-out infinite alternate;
 }
 body::after{
   content:"";position:fixed;inset:0;z-index:-1;opacity:.6;
-  background-image:linear-gradient(rgba(244,239,230,.035) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(244,239,230,.035) 1px,transparent 1px);
+  background-image:linear-gradient(oklch(0.95 0.012 85 / .035) 1px,transparent 1px),
+                   linear-gradient(90deg,oklch(0.95 0.012 85 / .035) 1px,transparent 1px);
   background-size:46px 46px;
   -webkit-mask-image:radial-gradient(120% 70% at 50% 0%,#000 10%,transparent 72%);
           mask-image:radial-gradient(120% 70% at 50% 0%,#000 10%,transparent 72%);
 }
-.wrap{
-  position:relative;width:100%;max-width:430px;min-height:100dvh;
-  display:flex;flex-direction:column;
-  padding:calc(20px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+/* the whole page warms up while he is live */
+body:has(twitch-live[live])::before{
+  background:
+   radial-gradient(80% 40% at 92% -8%,oklch(0.66 0.21 22 / .26),transparent 62%),
+   radial-gradient(90% 46% at 4% 106%,oklch(0.35 0.12 20 / .42),transparent 64%),
+   linear-gradient(180deg,#0b0a0b 0%,#08090b 56%,#0b0809 100%);
 }
 
+.wrap{
+  position:relative;width:100%;max-width:1120px;min-height:100dvh;
+  display:flex;flex-direction:column;container-type:inline-size;
+  padding:calc(20px + env(safe-area-inset-top)) var(--pad) calc(18px + env(safe-area-inset-bottom));
+}
+
+/* header */
 .top{display:flex;align-items:center;gap:10px;animation:rise .5s ease both}
-.chip{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(217,180,94,.45);
-  background:rgba(125,26,41,.35);font-weight:700;font-size:12px;letter-spacing:.04em;color:#f7ece0}
+.chip{width:34px;height:34px;display:grid;place-items:center;border:1px solid oklch(0.79 0.10 82 / .45);
+  background:oklch(0.35 0.12 20 / .35);font-weight:700;font-size:12px;letter-spacing:.04em;
+  color:oklch(0.97 0.01 85)}
 .who{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.28em;color:var(--muted);line-height:1}
 .count{margin-left:auto;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--gold)}
 
+/* hero */
+.hero{display:flex;flex-direction:column}
 .tag{font-weight:700;font-size:clamp(29px,8.8vw,36px);line-height:1;letter-spacing:-.005em;
-  margin-top:22px;text-shadow:0 0 34px rgba(217,180,94,.18);animation:rise .55s .04s ease both}
+  margin-top:22px;text-shadow:0 0 34px oklch(0.79 0.10 82 / .18);
+  animation:rise .55s .04s ease both}
 .cap{display:flex;align-items:center;gap:9px;margin-top:11px;min-height:12px;
   font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.28em;color:var(--muted);
   animation:rise .6s .08s ease both}
 .cap i{display:block;width:44px;height:1px;background:var(--gold);transition:background .3s}
-.cap .dot{width:5px;height:5px;border-radius:50%;background:#5a5450;transition:background .3s,box-shadow .3s}
-.cap.live{color:#ffd9c0}
-.cap.live i{background:var(--live)}
-.cap.live .dot{background:var(--live);box-shadow:0 0 10px rgba(255,59,78,.9);animation:pulse 1.8s ease-in-out infinite}
+twitch-live{display:flex;align-items:center;gap:8px}
+twitch-live .dot{width:5px;height:5px;border-radius:50%;background:#5a5450;transition:background .3s,box-shadow .3s}
+twitch-live[live]{color:oklch(0.88 0.06 40)}
+twitch-live[live] .dot{background:var(--live);box-shadow:0 0 10px oklch(0.66 0.21 22 / .9);animation:pulse 1.8s ease-in-out infinite}
 
+/* cards */
 .cards{flex:1;display:flex;flex-direction:column;gap:10px;margin-top:20px;min-height:0}
 .tile{position:relative;display:block;text-decoration:none;color:inherit;overflow:hidden;
   border:1px solid var(--line);border-radius:3px;
-  background:linear-gradient(160deg,rgba(244,239,230,.055),rgba(244,239,230,.012));
+  background:linear-gradient(160deg,oklch(0.95 0.012 85 / .055),oklch(0.95 0.012 85 / .012));
   -webkit-tap-highlight-color:transparent;cursor:pointer;
   animation:rise .6s ease both;transition:transform .18s ease,border-color .25s ease,box-shadow .3s ease}
 .tile:active{transform:scale(.985)}
 .mark{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:84px;height:84px;
-  color:#f4efe6;opacity:.07;pointer-events:none}
+  color:oklch(0.95 0.012 85);opacity:.07;pointer-events:none;
+  animation:drift 22s ease-in-out infinite alternate}
 .mark svg{width:100%;height:100%;display:block}
-.tile .sv{position:absolute;top:13px;left:14px;width:20px;height:20px;color:#efe7db;opacity:.95}
+.tile .sv{position:absolute;top:13px;left:14px;width:20px;height:20px;color:oklch(0.94 0.01 85);opacity:.95}
 .tile .sv svg{width:100%;height:100%;display:block}
 .inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 13px}
 .nm{display:block;font-weight:600;font-size:13px;letter-spacing:.12em;line-height:1.1}
 .hd{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.14em;color:var(--muted);margin-top:4px}
 .badge{position:absolute;top:11px;right:11px;font-family:'Share Tech Mono',monospace;
-  font-size:7.5px;letter-spacing:.2em;color:var(--gold);border:1px solid rgba(217,180,94,.5);padding:3px 6px;
-  display:flex;align-items:center;gap:5px}
+  font-size:7.5px;letter-spacing:.2em;color:var(--gold);border:1px solid oklch(0.79 0.10 82 / .5);
+  padding:3px 6px;display:flex;align-items:center;gap:5px}
 .badge .d{width:4px;height:4px;border-radius:50%;background:var(--gold);display:none}
 
-.featured{flex:1.2;min-height:0;border-color:rgba(217,180,94,.34);
-  background:linear-gradient(150deg,rgba(125,26,41,.8),rgba(125,26,41,.24) 56%,rgba(244,239,230,.03))}
+.featured{flex:1.2;min-height:0;border-color:oklch(0.79 0.10 82 / .34);
+  background:linear-gradient(150deg,oklch(0.35 0.12 20 / .8),oklch(0.35 0.12 20 / .24) 56%,oklch(0.95 0.012 85 / .03))}
 .featured::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;pointer-events:none;
-  background:radial-gradient(circle,rgba(217,180,94,.30),transparent 66%)}
+  background:radial-gradient(circle,oklch(0.79 0.10 82 / .30),transparent 66%)}
 .featured .mark{width:130px;height:130px;opacity:.10;top:44%}
 .featured .sv{width:26px;height:26px}
 .featured .nm{font-size:19px;letter-spacing:.14em}
-.featured .hd{font-size:9px;color:#dcc7b0}
-.featured.is-live{border-color:rgba(255,59,78,.55);box-shadow:0 0 0 1px rgba(255,59,78,.18),0 12px 40px -18px rgba(255,59,78,.65)}
-.featured.is-live .badge{color:#ffd2d6;border-color:rgba(255,59,78,.7);background:rgba(255,59,78,.14)}
-.featured.is-live .badge .d{display:block;background:var(--live);box-shadow:0 0 8px rgba(255,59,78,.9);animation:pulse 1.8s ease-in-out infinite}
+.featured .hd{font-size:9px;color:oklch(0.84 0.03 60)}
+.featured.is-live{border-color:oklch(0.66 0.21 22 / .55);
+  box-shadow:0 0 0 1px oklch(0.66 0.21 22 / .18),0 12px 40px -18px oklch(0.66 0.21 22 / .65)}
+.featured.is-live .badge{color:oklch(0.9 0.07 25);border-color:oklch(0.66 0.21 22 / .7);background:oklch(0.66 0.21 22 / .14)}
+.featured.is-live .badge .d{display:block;background:var(--live);box-shadow:0 0 8px oklch(0.66 0.21 22 / .9);animation:pulse 1.8s ease-in-out infinite}
 
 .grid{flex:3;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:10px}
-.grid .tile{animation-delay:.06s}
+.grid .tile:nth-child(1){animation-delay:.06s}
 .grid .tile:nth-child(2){animation-delay:.1s}
 .grid .tile:nth-child(3){animation-delay:.14s}
 .grid .tile:nth-child(4){animation-delay:.18s}
@@ -105,27 +129,61 @@ body::after{
 .grid .tile:nth-child(6){animation-delay:.26s}
 
 .foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:11px;
-  border-top:1px solid rgba(244,239,230,.1);
+  border-top:1px solid oklch(0.95 0.012 85 / .1);
   font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.2em;color:var(--muted);
   animation:rise .6s .3s ease both}
 .foot b{color:var(--gold);font-weight:400}
 
 .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
-  background:rgba(217,180,94,.14);border:1px solid rgba(217,180,94,.5);color:#f7ece0;
+  background:oklch(0.79 0.10 82 / .14);border:1px solid oklch(0.79 0.10 82 / .5);color:oklch(0.97 0.01 85);
   font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.2em;padding:9px 14px;
-  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:20}
+  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:20;
+  backdrop-filter:blur(8px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 a:focus-visible,[role="button"]:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-@keyframes drift{from{transform:translate(-50%,-50%) scale(1) rotate(0deg)}to{transform:translate(-50%,-50%) scale(1.08) rotate(3deg)}}
-.mark{animation:drift 22s ease-in-out infinite alternate}
+/* ---------- desktop: its own composition, not a stretched phone ---------- */
+@container (min-width: 760px){
+  .wrap{padding:34px 44px 26px;justify-content:center}
+  .chip{width:42px;height:42px;font-size:14px}
+  .who{font-size:10px;letter-spacing:.32em}
+  .count{font-size:10px}
+  .tag{font-size:clamp(54px,7.4cqw,96px);margin-top:26px;letter-spacing:-.02em}
+  .cap{font-size:10px;letter-spacing:.34em;margin:0 0 6px;flex:0 0 auto}
+  .cap i{width:64px}
+  .hero{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:28px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);
+    grid-template-rows:minmax(150px,1.25fr) minmax(132px,1fr) minmax(132px,1fr);
+    gap:16px;margin-top:30px;flex:1;min-height:0}
+  .featured{grid-column:1/-1;min-height:0;flex:none}
+  .featured .nm{font-size:26px}
+  .featured .hd{font-size:11px}
+  .featured .sv{width:34px;height:34px;top:18px;left:20px}
+  .featured .badge{top:18px;right:18px;font-size:8.5px;padding:5px 9px}
+  .featured .mark{width:230px;height:230px}
+  .grid{display:contents}
+  .grid .tile{min-height:0}
+  .tile .nm{font-size:15px}
+  .tile .hd{font-size:9px}
+  .tile .sv{width:24px;height:24px;top:16px;left:18px}
+  .tile .badge{top:14px;right:14px;font-size:8px}
+  .mark{width:110px;height:110px}
+  .inner{padding:16px 18px}
+  .foot{font-size:9px;margin-top:22px}
+}
+@container (min-width: 1100px){
+  .tag{font-size:88px}
+  .cards{gap:18px}
+}
 
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
 }
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes drift{from{transform:translate(-50%,-50%) scale(1) rotate(0deg)}to{transform:translate(-50%,-50%) scale(1.08) rotate(3deg)}}
+@keyframes glow{from{--glow:0}to{--glow:1}}
 </style>
 </head>
 <body>
@@ -136,8 +194,13 @@ a:focus-visible,[role="button"]:focus-visible{outline:1px solid var(--gold);outl
     <div class="count">07 LINKS</div>
   </header>
 
-  <h1 class="tag">PRINCE_HOVER</h1>
-  <div class="cap" id="cap"><i></i><span class="dot"></span><span id="status">TWITCH &middot; CHECKING</span></div>
+  <div class="hero">
+    <h1 class="tag">PRINCE_HOVER</h1>
+    <div class="cap">
+      <i></i>
+      <twitch-live channel="prince_hover"><span class="dot"></span><span class="label">TWITCH &middot; CHECKING</span></twitch-live>
+    </div>
+  </div>
 
   <section class="cards">
     <a class="tile featured" id="twitch" href="https://www.twitch.tv/prince_hover" target="_blank" rel="noopener">
@@ -192,89 +255,82 @@ a:focus-visible,[role="button"]:focus-visible{outline:1px solid var(--gold);outl
   </footer>
 </main>
 
-<div class="toast" id="toast">COPIED</div>
+<div class="toast" id="toast" role="status" aria-live="polite">COPIED</div>
 
-<script>
-(function(){
-  /* ---- Twitch live badge (DecAPI, no key needed) ---- */
-  var CHANNEL = 'prince_hover';
-  var cap = document.getElementById('cap');
-  var statusEl = document.getElementById('status');
-  var tile = document.getElementById('twitch');
-  var badgeText = document.getElementById('twitchBadgeText');
+<script type="module">
+/* Live Twitch state as a custom element. No keys, no backend: DecAPI answers with CORS open. */
+class TwitchLive extends HTMLElement {
+  connectedCallback(){
+    this.label = this.querySelector('.label');
+    this.channel = this.getAttribute('channel') || '';
+    this.timer = null;
+    this.check();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) this.check(); });
+    this.timer = setInterval(() => { if (!document.hidden) this.check(); }, 60000);
+  }
+  disconnectedCallback(){ clearInterval(this.timer); }
 
-  function setLive(isLive){
-    if (isLive){
-      cap.classList.add('live');
-      tile.classList.add('is-live');
-      badgeText.textContent = 'LIVE';
-      statusEl.textContent = 'LIVE NOW';
-    } else {
-      cap.classList.remove('live');
-      tile.classList.remove('is-live');
-      badgeText.textContent = 'FEATURED';
-      statusEl.textContent = 'TWITCH \u00b7 OFFLINE';
+  async check(){
+    try {
+      const signal = (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(8000) : undefined;
+      const res = await fetch(`https://decapi.me/twitch/uptime/${encodeURIComponent(this.channel)}`, {cache:'no-store', signal});
+      if (!res.ok) throw new Error(res.status);
+      const text = (await res.text()).trim();
+      this.set(Boolean(text) && !text.toLowerCase().includes('offline'));
+    } catch {
+      this.set(false);
     }
   }
 
-  function get(url){
-    return fetch(url, {cache:'no-store'}).then(function(r){
-      if (!r.ok) throw new Error('http ' + r.status);
-      return r.text();
-    });
+  set(live){
+    this.toggleAttribute('live', live);
+    if (this.label) this.label.textContent = live ? 'LIVE NOW' : 'TWITCH \u00b7 OFFLINE';
+    this.dispatchEvent(new CustomEvent('twitchlive', {bubbles:true, detail:{live}}));
   }
+}
+customElements.define('twitch-live', TwitchLive);
 
-  function checkLive(){
-    get('https://decapi.me/twitch/uptime/' + CHANNEL)
-      .then(function(uptime){
-        uptime = (uptime || '').trim();
-        setLive(uptime.length > 0 && uptime.toLowerCase().indexOf('offline') === -1);
-      })
-      .catch(function(){
-        if (!cap.classList.contains('live')) statusEl.textContent = 'TWITCH \u00b7 OFFLINE';
-      });
+/* the featured card follows the same state */
+const badgeText = document.getElementById('twitchBadgeText');
+const twitchCard = document.getElementById('twitch');
+document.addEventListener('twitchlive', (e) => {
+  const live = e.detail.live;
+  twitchCard.classList.toggle('is-live', live);
+  badgeText.textContent = live ? 'LIVE' : 'FEATURED';
+});
+
+/* platforms with no public profile URL: tap copies the gamer tag */
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+async function copyTag(tag){
+  try {
+    await navigator.clipboard.writeText(tag);
+    showToast(`COPIED \u00b7 ${tag}`);
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = tag;
+    field.setAttribute('readonly','');
+    field.style.cssText = 'position:fixed;top:-1000px';
+    document.body.append(field);
+    field.select();
+    try { document.execCommand('copy'); showToast(`COPIED \u00b7 ${tag}`); }
+    catch { showToast(tag); }
+    field.remove();
   }
-
-  checkLive();
-  setInterval(function(){ if (!document.hidden) checkLive(); }, 60000);
-  document.addEventListener('visibilitychange', function(){ if (!document.hidden) checkLive(); });
-
-  /* ---- copy the gamer tag on platforms with no public profile URL ---- */
-  var toast = document.getElementById('toast');
-  var toastTimer = null;
-
-  function showToast(msg){
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
-  }
-
-  function copyTag(tag){
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(tag).then(function(){ showToast('COPIED \u00b7 ' + tag); }, fallback);
-    } else { fallback(); }
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = tag;
-      ta.setAttribute('readonly','');
-      ta.style.position = 'fixed';
-      ta.style.top = '-1000px';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast('COPIED \u00b7 ' + tag); }
-      catch(e){ showToast(tag); }
-      document.body.removeChild(ta);
-    }
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function(el){
-    el.addEventListener('click', function(){ copyTag(el.getAttribute('data-tag')); });
-    el.addEventListener('keydown', function(e){
-      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); copyTag(el.getAttribute('data-tag')); }
-    });
+}
+document.querySelectorAll('.copy').forEach((tile) => {
+  const tag = tile.dataset.tag;
+  tile.addEventListener('click', () => copyTag(tag));
+  tile.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); copyTag(tag); }
   });
-})();
+});
 </script>
 </body>
 </html>
