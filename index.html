@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PRINCE_HOVER — Gamer Tag</title>
+<meta name="description" content="Gaming links for PRINCE_HOVER: Twitch, Steam, Discord, Ubisoft and EA.">
+<meta name="theme-color" content="#08090b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PRINCE_HOVER">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2308090b'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' fill='%237d1a29' stroke='%23d9b45e' stroke-width='1.5'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='24' font-weight='700' fill='%23f7ece0' text-anchor='middle'%3EPH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#f4efe6; --muted:#8f8880; --line:rgba(244,239,230,.11);
+  --gold:#d9b45e; --maroon:#7d1a29; --live:#ff3b4e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh;background:#08090b;color:var(--ink);
+  font-family:'Chakra Petch',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;justify-content:center;position:relative;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+   radial-gradient(90% 38% at 92% -8%,rgba(217,180,94,.22),rgba(217,180,94,0) 62%),
+   radial-gradient(90% 42% at 4% 106%,rgba(125,26,41,.38),rgba(125,26,41,0) 64%),
+   linear-gradient(180deg,#0a0b0d 0%,#08090b 56%,#0a0a0c 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;opacity:.6;
+  background-image:linear-gradient(rgba(244,239,230,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(244,239,230,.035) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(120% 70% at 50% 0%,#000 10%,transparent 72%);
+          mask-image:radial-gradient(120% 70% at 50% 0%,#000 10%,transparent 72%);
+}
+.wrap{
+  position:relative;width:100%;max-width:430px;min-height:100dvh;
+  display:flex;flex-direction:column;
+  padding:calc(20px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+}
+
+/* header */
+.top{display:flex;align-items:center;gap:10px;animation:rise .5s ease both}
+.chip{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(217,180,94,.45);
+  background:rgba(125,26,41,.35);font-weight:700;font-size:12px;letter-spacing:.04em;color:#f7ece0}
+.who{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.28em;color:var(--muted);line-height:1}
+.count{margin-left:auto;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--gold)}
+
+/* hero */
+.tag{font-weight:700;font-size:clamp(29px,8.8vw,36px);line-height:1;letter-spacing:-.005em;
+  margin-top:22px;text-shadow:0 0 34px rgba(217,180,94,.18);animation:rise .55s .04s ease both}
+.cap{display:flex;align-items:center;gap:9px;margin-top:11px;min-height:12px;
+  font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.28em;color:var(--muted);
+  animation:rise .6s .08s ease both}
+.cap i{display:block;width:44px;height:1px;background:var(--gold);transition:background .3s}
+.cap .dot{width:5px;height:5px;border-radius:50%;background:#5a5450;transition:background .3s,box-shadow .3s}
+.cap.live{color:#ffd9c0}
+.cap.live i{background:var(--live)}
+.cap.live .dot{background:var(--live);box-shadow:0 0 10px rgba(255,59,78,.9);animation:pulse 1.8s ease-in-out infinite}
+
+/* cards */
+.cards{flex:1;display:flex;flex-direction:column;gap:10px;margin-top:20px;min-height:0}
+.tile{position:relative;display:block;text-decoration:none;color:inherit;overflow:hidden;
+  border:1px solid var(--line);border-radius:3px;
+  background:linear-gradient(160deg,rgba(244,239,230,.055),rgba(244,239,230,.012));
+  -webkit-tap-highlight-color:transparent;
+  animation:rise .6s ease both;transition:transform .18s ease,border-color .25s ease,box-shadow .3s ease}
+.tile:active{transform:scale(.985)}
+.mark{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:96px;height:96px;
+  color:#f4efe6;opacity:.06;pointer-events:none}
+.mark svg{width:100%;height:100%;display:block}
+.tile .sv{position:absolute;top:13px;left:14px;width:22px;height:22px;color:#efe7db;opacity:.95}
+.tile .sv svg{width:100%;height:100%;display:block}
+.inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:13px 14px}
+.nm{display:block;font-weight:600;font-size:14px;letter-spacing:.12em;line-height:1.1}
+.hd{display:block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.16em;color:var(--muted);margin-top:4px}
+.num{position:absolute;top:12px;right:12px;font-family:'Share Tech Mono',monospace;font-size:8.5px;
+  letter-spacing:.14em;color:rgba(244,239,230,.38)}
+
+.featured{flex:1;min-height:0;border-color:rgba(217,180,94,.34);
+  background:linear-gradient(150deg,rgba(125,26,41,.8),rgba(125,26,41,.24) 56%,rgba(244,239,230,.03))}
+.featured::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;pointer-events:none;
+  background:radial-gradient(circle,rgba(217,180,94,.30),transparent 66%)}
+.featured .mark{width:130px;height:130px;opacity:.10;top:44%}
+.featured .sv{width:26px;height:26px}
+.featured .nm{font-size:19px;letter-spacing:.14em}
+.featured .hd{font-size:9px;color:#dcc7b0}
+.badge{position:absolute;top:11px;right:11px;font-family:'Share Tech Mono',monospace;
+  font-size:8px;letter-spacing:.22em;color:var(--gold);border:1px solid rgba(217,180,94,.5);padding:3px 6px;
+  display:flex;align-items:center;gap:5px}
+.badge .d{width:4px;height:4px;border-radius:50%;background:var(--gold);display:none}
+.featured.is-live{border-color:rgba(255,59,78,.55);box-shadow:0 0 0 1px rgba(255,59,78,.18),0 12px 40px -18px rgba(255,59,78,.65)}
+.featured.is-live .badge{color:#ffd2d6;border-color:rgba(255,59,78,.7);background:rgba(255,59,78,.14)}
+.featured.is-live .badge .d{display:block;background:var(--live);box-shadow:0 0 8px rgba(255,59,78,.9);animation:pulse 1.8s ease-in-out infinite}
+
+.grid{flex:2;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.grid .tile{animation-delay:.06s}
+.grid .tile:nth-child(2){animation-delay:.12s}
+.grid .tile:nth-child(3){animation-delay:.18s}
+.grid .tile:nth-child(4){animation-delay:.24s}
+.soon{opacity:.66;cursor:default}
+.soon .badge{color:var(--muted);border-color:rgba(244,239,230,.22);background:none}
+
+/* footer */
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:11px;
+  border-top:1px solid rgba(244,239,230,.1);
+  font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.22em;color:var(--muted);
+  animation:rise .6s .3s ease both}
+.foot b{color:var(--gold);font-weight:400}
+
+a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes drift{from{transform:translate(-50%,-50%) scale(1) rotate(0deg)}to{transform:translate(-50%,-50%) scale(1.08) rotate(3deg)}}
+.mark{animation:drift 22s ease-in-out infinite alternate}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="chip">PH</div>
+    <div class="who">GAMER TAG &middot; PC</div>
+    <div class="count">05 LINKS</div>
+  </header>
+
+  <h1 class="tag">PRINCE_HOVER</h1>
+  <div class="cap" id="cap"><i></i><span class="dot"></span><span id="status">TWITCH &middot; CHECKING</span></div>
+
+  <section class="cards">
+    <a class="tile featured" id="twitch" href="https://www.twitch.tv/prince_hover" target="_blank" rel="noopener">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></span>
+      <span class="sv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></span>
+      <span class="inner"><span class="nm">TWITCH</span><span class="hd">twitch.tv/prince_hover</span></span>
+      <span class="badge" id="twitchBadge"><span class="d"></span><span id="twitchBadgeText">FEATURED</span></span>
+    </a>
+
+    <div class="grid">
+      <div class="tile soon" aria-disabled="true">
+        <span class="mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></span><span class="sv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></span>
+        <span class="inner"><span class="nm">STEAM</span><span class="hd">&mdash;</span></span>
+        <span class="badge">SOON</span>
+      </div>
+      <div class="tile soon" aria-disabled="true">
+        <span class="mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span><span class="sv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span>
+        <span class="inner"><span class="nm">DISCORD</span><span class="hd">&mdash;</span></span>
+        <span class="badge">SOON</span>
+      </div>
+      <div class="tile soon" aria-disabled="true">
+        <span class="mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.561 11.988C23.301-.304 6.954-4.89.656 6.634c.282.206.661.477.943.672a11.747 11.747 0 00-.976 3.067 11.885 11.885 0 00-.184 2.071C.439 18.818 5.621 24 12.005 24c6.385 0 11.556-5.17 11.556-11.556v-.455zm-20.27 2.06c-.152 1.246-.054 1.636-.054 1.788l-.282.098c-.108-.206-.37-.932-.488-1.908C2.163 10.308 4.7 6.96 8.57 6.33c3.544-.52 6.937 1.68 7.728 4.758l-.282.098c-.087-.087-.228-.336-.77-.878-4.281-4.281-11.002-2.32-11.956 3.74zm11.002 2.081a3.145 3.145 0 01-2.59 1.355 3.15 3.15 0 01-3.155-3.155 3.159 3.159 0 012.927-3.144c1.018-.043 1.972.51 2.416 1.398a2.58 2.58 0 01-.455 2.95c.293.205.575.4.856.595zm6.58.12c-1.669 3.782-5.106 5.766-8.77 5.712-7.034-.347-9.083-8.466-4.38-11.393l.207.206c-.076.108-.358.325-.791 1.182-.51 1.041-.672 2.081-.607 2.732.369 5.67 8.314 6.83 11.045 1.214C21.057 8.217 11.822.401 3.626 6.374l-.184-.184C5.599 2.808 9.816 1.3 13.837 2.309c6.147 1.55 9.453 7.956 7.035 13.94z"/></svg></span><span class="sv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.561 11.988C23.301-.304 6.954-4.89.656 6.634c.282.206.661.477.943.672a11.747 11.747 0 00-.976 3.067 11.885 11.885 0 00-.184 2.071C.439 18.818 5.621 24 12.005 24c6.385 0 11.556-5.17 11.556-11.556v-.455zm-20.27 2.06c-.152 1.246-.054 1.636-.054 1.788l-.282.098c-.108-.206-.37-.932-.488-1.908C2.163 10.308 4.7 6.96 8.57 6.33c3.544-.52 6.937 1.68 7.728 4.758l-.282.098c-.087-.087-.228-.336-.77-.878-4.281-4.281-11.002-2.32-11.956 3.74zm11.002 2.081a3.145 3.145 0 01-2.59 1.355 3.15 3.15 0 01-3.155-3.155 3.159 3.159 0 012.927-3.144c1.018-.043 1.972.51 2.416 1.398a2.58 2.58 0 01-.455 2.95c.293.205.575.4.856.595zm6.58.12c-1.669 3.782-5.106 5.766-8.77 5.712-7.034-.347-9.083-8.466-4.38-11.393l.207.206c-.076.108-.358.325-.791 1.182-.51 1.041-.672 2.081-.607 2.732.369 5.67 8.314 6.83 11.045 1.214C21.057 8.217 11.822.401 3.626 6.374l-.184-.184C5.599 2.808 9.816 1.3 13.837 2.309c6.147 1.55 9.453 7.956 7.035 13.94z"/></svg></span>
+        <span class="inner"><span class="nm">UBISOFT</span><span class="hd">&mdash;</span></span>
+        <span class="badge">SOON</span>
+      </div>
+      <div class="tile soon" aria-disabled="true">
+        <span class="mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.635 6.162l-5.928 9.377H4.24l1.508-2.3h4.024l1.474-2.335H2.264L.79 13.239h2.156L0 17.84h12.072l4.563-7.259 1.652 2.66h-1.401l-1.473 2.299h4.347l1.473 2.3H24zm-11.461.107L3.7 8.604l9.52-.035 1.474-2.3z"/></svg></span><span class="sv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.635 6.162l-5.928 9.377H4.24l1.508-2.3h4.024l1.474-2.335H2.264L.79 13.239h2.156L0 17.84h12.072l4.563-7.259 1.652 2.66h-1.401l-1.473 2.299h4.347l1.473 2.3H24zm-11.461.107L3.7 8.604l9.52-.035 1.474-2.3z"/></svg></span>
+        <span class="inner"><span class="nm">EA</span><span class="hd">&mdash;</span></span>
+        <span class="badge">SOON</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>TAP A CARD TO OPEN</span>
+    <span><b>PRINCE_HOVER</b> &middot; 2026</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var CHANNEL = 'prince_hover';
+  var cap = document.getElementById('cap');
+  var statusEl = document.getElementById('status');
+  var tile = document.getElementById('twitch');
+  var badgeText = document.getElementById('twitchBadgeText');
+
+  function setLive(isLive, game){
+    if (isLive){
+      cap.classList.add('live');
+      tile.classList.add('is-live');
+      badgeText.textContent = 'LIVE';
+      statusEl.textContent = game ? ('LIVE NOW \u00b7 ' + game.toUpperCase()) : 'LIVE NOW';
+    } else {
+      cap.classList.remove('live');
+      tile.classList.remove('is-live');
+      badgeText.textContent = 'FEATURED';
+      statusEl.textContent = 'TWITCH \u00b7 OFFLINE';
+    }
+  }
+
+  function get(url){
+    return fetch(url, {cache:'no-store'}).then(function(r){
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.text();
+    });
+  }
+
+  function check(){
+    Promise.all([get('https://decapi.me/twitch/uptime/' + CHANNEL), get('https://decapi.me/twitch/game/' + CHANNEL)])
+      .then(function(res){
+        var uptime = (res[0] || '').trim();
+        var game = (res[1] || '').trim();
+        var live = uptime.length > 0 && uptime.toLowerCase().indexOf('offline') === -1;
+        if (game.toLowerCase().indexOf('offline') !== -1) game = '';
+        setLive(live, live ? game : '');
+      })
+      .catch(function(){
+        /* service unreachable: leave the badge dark, say nothing */
+        if (!cap.classList.contains('live')) statusEl.textContent = 'TWITCH \u00b7 OFFLINE';
+      });
+  }
+
+  check();
+  setInterval(function(){ if (!document.hidden) check(); }, 60000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) check(); });
+})();
+</script>
+</body>
+</html>
